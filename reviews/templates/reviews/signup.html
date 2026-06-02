@@ -1,0 +1,48 @@
+<!-- Updated signup.html -->
+{% extends 'reviews/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <i class="fas fa-user-plus auth-icon"></i>
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Join StreamCritic community today</p>
+    </div>
+    
+    {% if error %}
+      <div class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i> {{ error }}
+      </div>
+    {% endif %}
+    
+    <form method="POST" class="auth-form">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label for="username"><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="username" name="username" required autofocus>
+      </div>
+      
+      <div class="form-group">
+        <label for="password1"><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="password1" name="password1" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password2"><i class="fas fa-check-circle"></i> Confirm Password</label>
+        <input type="password" id="password2" name="password2" required>
+      </div>
+      
+      <button type="submit" class="btn-primary btn-block">
+        <i class="fas fa-user-plus"></i> Sign Up
+      </button>
+    </form>
+    
+    <div class="auth-footer">
+      <p>Already have an account? <a href="{% url 'login' %}" class="link-highlight">Login here</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

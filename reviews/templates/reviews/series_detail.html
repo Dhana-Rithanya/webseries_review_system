@@ -1,0 +1,152 @@
+<!-- Updated series_detail.html -->
+{% extends 'reviews/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="series-detail-container">
+  <div class="series-header">
+    <div class="series-image">
+      {% if series.static_image %}
+        <img src="{% static 'reviews/images/'|add:series.static_image %}" alt="{{ series.title }}">
+      {% elif series.image %}
+        <img src="{{ series.image.url }}" alt="{{ series.title }}">
+      {% else %}
+        <img src="{% static 'reviews/images/default.jpg' %}" alt="Default image">
+      {% endif %}
+    </div>
+    
+    <div class="series-info">
+      <h1 class="series-title">{{ series.title }}</h1>
+      
+      <div class="series-meta">
+        {% if series.genre %}
+          <span class="badge genre-badge">{{ series.genre }}</span>
+        {% endif %}
+        <span class="badge language-badge">{{ series.language }}</span>
+        {% if series.platform %}
+          <span class="badge platform-badge">{{ series.platform }}</span>
+        {% endif %}
+      </div>
+      
+      <div class="series-details">
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-calendar-alt"></i> Released:</span>
+          <span class="detail-value">{% if series.release_date %}{{ series.release_date|date:"F j, Y" }}{% else %}Unknown{% endif %}</span>
+        </div>
+        
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-film"></i> Director:</span>
+          <span class="detail-value">{{ series.director|default:"Not specified" }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-layer-group"></i> Seasons:</span>
+          <span class="detail-value">{{ series.seasons|default:"1" }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-users"></i> Cast:</span>
+          <span class="detail-value">
+            {% if series.cast %}
+              <ul class="cast-list">
+                {% for actor in series.cast.split|slice:":5" %}
+                  <li>{{ actor }}</li>
+                {% endfor %}
+                {% if series.cast.split|length > 5 %}
+                  <li>and more...</li>
+                {% endif %}
+              </ul>
+            {% else %}
+              Not specified
+            {% endif %}
+          </span>
+        </div>
+        
+        {% if series.theme %}
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-palette"></i> Theme:</span>
+          <span class="detail-value">{{ series.theme }}</span>
+        </div>
+        {% endif %}
+      </div>
+      
+      <div class="series-description">
+        <h3>About this series</h3>
+        <p>{{ series.description }}</p>
+      </div>
+      
+      {% if series.cast %}
+      <div class="series-cast">
+        <h3><i class="fas fa-users"></i> Cast</h3>
+        <div class="cast-list">
+          {% for actor in series.cast.split|slice:":5" %}
+            <div class="cast-member">
+              <div class="cast-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <span>{{ actor }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <div class="review-section">
+    <h2><i class="fas fa-comment-alt"></i> Reviews</h2>
+    
+    <div class="review-stats">
+      <div class="review-count">
+        <i class="fas fa-comments"></i>
+        <span>{{ reviews.count }} Review{% if reviews.count != 1 %}s{% endif %}</span>
+      </div>
+      
+      <div class="average-rating">
+        <i class="fas fa-star"></i>
+        <span>{{ series.rating }} / 10</span>
+      </div>
+    </div>
+    
+    <div class="review-form-container">
+      <h3>Share your thoughts</h3>
+      {% if error_message %}
+        <div class="error-message">{{ error_message }}</div>
+      {% endif %}
+      <form method="POST" class="review-form">
+        {% csrf_token %}
+        <textarea name="review" rows="4" placeholder="What did you think about this series? Share your experience, favorite moments, or critique." required></textarea>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-paper-plane"></i> Submit Review
+        </button>
+      </form>
+    </div>
+    
+    <div class="reviews-list">
+      {% if reviews %}
+        {% for review in reviews %}
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer">
+                <i class="fas fa-user-circle"></i>
+                <span class="reviewer-name">{{ review.user.username }}</span>
+              </div>
+              <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+            </div>
+            <div class="review-content">
+              <p>{{ review.content }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="no-reviews">
+          <i class="far fa-comment-dots"></i>
+          <p>No reviews yet. Be the first to share your thoughts!</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

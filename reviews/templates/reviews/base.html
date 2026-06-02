@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamCritic - Web Series Reviews</title>
+  <link rel="stylesheet" href="{% static 'reviews/css/styles.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <a href="{% url 'home' %}"><i class="fas fa-film"></i> StreamCritic</a>
+    </div>
+    <div class="nav-links">
+      <a href="{% url 'home' %}">Home</a>
+      
+      {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}!</span>
+        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="content-container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>
+    <p>&copy; 2024 StreamCritic - All rights reserved</p>
+  </footer>
+  
+  <script src="{% static 'reviews/script.js' %}"></script>
+</body>
+</html>

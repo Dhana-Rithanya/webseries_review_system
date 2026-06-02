@@ -1,0 +1,45 @@
+{% extends 'reviews/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="search-filter-bar blue-theme">
+  <form method="get" role="search" class="search-form">
+    <input type="text" name="q" placeholder="Search series..." value="{{ query }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="filters">
+    <a href="?" class="{% if not request.GET.language %}active{% endif %}">All</a>
+    <a href="?language=Hindi" class="{% if request.GET.language == 'Hindi' %}active{% endif %}">Hindi</a>
+    <a href="?language=English" class="{% if request.GET.language == 'English' %}active{% endif %}">English</a>
+    <a href="?language=Tamil" class="{% if request.GET.language == 'Tamil' %}active{% endif %}">Tamil</a>
+  </div>
+</div>
+
+<h1 class="section-title">Available Web Series</h1>
+
+<main class="series-grid">
+  {% if series %}
+    {% for s in series %}
+      <div class="card">
+        {% if s.static_image %}
+          <img src="{% static 'reviews/images/'|add:s.static_image %}" alt="{{ s.title }}">
+        {% elif s.image %}
+          <img src="{{ s.image.url }}" alt="{{ s.title }}">
+        {% else %}
+          <img src="{% static 'reviews/images/default.jpg' %}" alt="Default image">
+        {% endif %}
+        
+        <div class="info">
+          <h2>{{ s.title }}</h2>
+          <p>{{ s.description|truncatewords:20 }}</p>
+          <p class="rating">⭐ {{ s.rating }}/10</p>
+          <a class="details-link" href="{% url 'series_detail' s.id %}">View Details</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No series found.</p>
+  {% endif %}
+</main>
+{% endblock %}
